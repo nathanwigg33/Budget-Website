@@ -286,3 +286,34 @@ tr:last-child td { border-bottom: 0; }
   .gallery-arrow.prev { left: 6px; }
   .gallery-arrow.next { right: 6px; }
 }
+
+/* Real screenshots: phone frames and home hero */
+.phone-frame { background: #15211b; border-radius: 34px; padding: 8px; box-shadow: var(--shadow); }
+.phone-frame img { display: block; width: 100%; height: auto; border-radius: 27px; }
+.hero-real { position: relative; min-height: 460px; }
+.hv-sheet { position: absolute; width: 78%; height: auto; border-radius: 14px; box-shadow: 0 20px 44px -12px rgba(21,33,27,.35); background: #fff; }
+.hv-back2 { left: 0; top: 0; transform: rotate(-5deg); }
+.hv-back1 { left: 7%; top: 40px; transform: rotate(-2deg); }
+.hv-front { left: 2%; top: 100px; transform: rotate(1deg); }
+.hv-phone { position: absolute; right: 0; bottom: 0; width: 190px; transform: rotate(4deg); }
+.app-phones { position: relative; min-height: 520px; }
+.app-phones .phone-frame { position: absolute; width: 230px; }
+.app-phones .ap-back { left: 14%; top: 0; transform: rotate(-6deg); opacity: .95; }
+.app-phones .ap-front { right: 14%; top: 30px; transform: rotate(4deg); }
+.phone-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; }
+.phone-row figure { margin: 0; }
+.phone-row figcaption { margin-top: 14px; font-size: 0.92rem; color: var(--ink-2); text-align: center; }
+.phone-row figcaption b { display: block; color: var(--ink); font-size: 1rem; margin-bottom: 2px; }
+.pro-tag { display: inline-block; background: var(--lime); color: var(--ink); font-size: 0.7rem; padding: 1px 8px; border-radius: 99px; vertical-align: middle; margin-left: 4px; }
+th small { font-family: var(--font-body); font-weight: 500; color: var(--ink-2); font-size: 0.8rem; }
+@media (max-width: 1000px) { .phone-row { grid-template-columns: repeat(5, 200px); overflow-x: auto; padding-bottom: 8px; } }
+@media (max-width: 900px) { .hero-real { min-height: 0; aspect-ratio: 1 / 0.82; } .app-phones { min-height: 460px; } }
+@media (max-width: 520px) {
+  .hv-phone { width: 120px; border-radius: 24px; padding: 5px; }
+  .hv-phone img { border-radius: 20px; }
+  .hv-front { top: 60px; } .hv-back1 { top: 26px; }
+  .app-phones { min-height: 400px; }
+  .app-phones .phone-frame { width: 175px; }
+  .app-phones .ap-back { left: 2%; } .app-phones .ap-front { right: 2%; }
+}
+.plan.pro .price small { color: #b8c4bc; }

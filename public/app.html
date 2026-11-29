@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Budget App | budget website</title>
-<meta name="description" content="A simple budgeting app. Free to use, with a Pro upgrade.">
+<meta name="description" content="A simple budgeting app. Basic for $0.99 a month, or Pro with net worth tracking for $4.99 a month.">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,23 +19,15 @@
     <div>
       <span class="eyebrow">The budget app · coming soon</span>
       <h1>Your budget, <span class="hl">in your pocket.</span></h1>
-      <p class="lead">Log spending in seconds, see what's left at a glance and keep your budget synced across your devices. Free to start, with a Pro upgrade when you want more.</p>
+      <p class="lead">Log spending in seconds, see what's left to spend at a glance and keep your budget synced across your devices. Plans start at $0.99 a month.</p>
       <div class="store-badges">
         <span class="store-badge"><small>Coming soon to the</small><strong>App Store</strong></span>
         <span class="store-badge"><small>Coming soon to</small><strong>Google Play</strong></span>
       </div>
     </div>
-    <div class="hero-visual" aria-hidden="true" style="min-height:400px">
-      <div class="mock-phone" style="right:auto;left:50%;margin-left:-95px;transform:rotate(-3deg)">
-        <div class="phone-screen">
-          <small>Left to spend</small>
-          <div class="phone-left">$1,360</div>
-          <div class="ring"></div>
-          <div class="phone-item"><span>Coffee</span><span>-$5.40</span></div>
-          <div class="phone-item"><span>Paycheck</span><span>+$2,125</span></div>
-          <div class="phone-item"><span>Groceries</span><span>-$86.12</span></div>
-        </div>
-      </div>
+    <div class="hero-visual app-phones">
+      <div class="phone-frame ap-back"><img src="/assets/app/budget.webp" alt="Budget screen with income and fixed bills progress" width="585" height="1266"></div>
+      <div class="phone-frame ap-front"><img src="/assets/app/home.webp" alt="Home screen showing $374 left to spend and $187 a day safe to spend" width="585" height="1266"></div>
     </div>
   </div>
 </section>
@@ -52,23 +44,36 @@
 
 <section class="section">
   <div class="container">
-    <div class="section-head center"><span class="eyebrow">Plans</span><h2>Free to start. Pro when you're ready.</h2></div>
+    <div class="section-head center"><span class="eyebrow">Inside the app</span><h2>Simple screens that do the math</h2><p class="muted">Shown with sample data.</p></div>
+    <div class="phone-row">
+      <figure><div class="phone-frame"><img src="/assets/app/home.webp" alt="Home screen with left to spend, income, spent and where your money is going" loading="lazy" width="585" height="1266"></div><figcaption><b>Home</b>See what's left to spend and what's safe to spend each day.</figcaption></figure>
+      <figure><div class="phone-frame"><img src="/assets/app/budget.webp" alt="Budget screen with a progress bar for every category" loading="lazy" width="585" height="1266"></div><figcaption><b>Budget</b>A progress bar for every category, from bills to groceries.</figcaption></figure>
+      <figure><div class="phone-frame"><img src="/assets/app/add.webp" alt="Add expense screen with categories, payment method and a number pad" loading="lazy" width="585" height="1266"></div><figcaption><b>Quick add</b>Log a purchase in a few taps, right when it happens.</figcaption></figure>
+      <figure><div class="phone-frame"><img src="/assets/app/activity.webp" alt="Activity screen listing transactions by day with search" loading="lazy" width="585" height="1266"></div><figcaption><b>Activity</b>Every transaction by day, with search and filters.</figcaption></figure>
+      <figure><div class="phone-frame"><img src="/assets/app/worth.webp" alt="Net worth screen with a chart over time and money you can actually use" loading="lazy" width="585" height="1266"></div><figcaption><b>Net worth <span class="pro-tag">Pro</span></b>Track what you own and owe, and watch it grow.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head center"><span class="eyebrow">Plans</span><h2>Two simple plans</h2><p class="muted">Cancel anytime. No bank login needed.</p></div>
     <div class="grid grid-2" style="max-width:860px;margin-inline:auto">
       <div class="card plan">
-        <h3>Free</h3>
-        <div class="price-row"><span class="price">$0</span></div>
+        <h3>Basic</h3>
+        <div class="price-row"><span class="price">$0.99 <small>/ month</small></span></div>
         <p class="muted">Everything you need to budget every month.</p>
         <ul class="checks">
-          <li>Monthly budget</li><li>Expense and income tracking</li><li>Budget categories</li><li>Dashboard and monthly summary</li>
+          <li>Monthly budget by category</li><li>Log spending and income in seconds</li><li>Left to spend and safe-to-spend per day</li><li>Heads-up when a category is almost used up</li><li>Activity history with search</li><li>Sync across your devices</li>
         </ul>
         <button class="btn btn-ghost" disabled>Coming soon</button>
       </div>
       <div class="card plan pro">
         <h3>Pro</h3>
-        <div class="price-row"><span class="price">$29.99 <small>/ year</small></span></div>
-        <p class="muted">Or $4.99 a month. For people with bigger goals.</p>
+        <div class="price-row"><span class="price">$4.99 <small>/ month</small></span></div>
+        <p class="muted">For people who want the full picture.</p>
         <ul class="checks">
-          <li>Everything in Free</li><li>Net worth tracker and chart</li><li>Savings goals and debt payoff</li><li>Advanced reports and data export</li>
+          <li>Everything in Basic</li><li>Net worth tracker with a chart over time</li><li>401(k), IRA, car and loan tracking</li><li>"Money you can actually use" view</li><li>New Pro features as they're added</li>
         </ul>
         <button class="btn btn-lime" disabled>Coming soon</button>
       </div>
@@ -78,21 +83,11 @@
 
 <section class="section" style="padding-top:0">
   <div class="container">
-    <div class="section-head"><span class="eyebrow">Compare</span><h2>Free vs. Pro</h2></div>
+    <div class="section-head"><span class="eyebrow">Compare</span><h2>Basic vs. Pro</h2></div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Feature</th><th>Free</th><th class="col-pro">Pro</th></tr></thead>
-        <tbody>
-          <tr><td>Monthly budget</td><td class="yes">✓</td><td class="yes col-pro">✓</td></tr>
-          <tr><td>Expense and income tracking</td><td class="yes">✓</td><td class="yes col-pro">✓</td></tr>
-          <tr><td>Dashboard</td><td class="yes">✓</td><td class="yes col-pro">✓</td></tr>
-          <tr><td>Sync across devices</td><td class="yes">✓</td><td class="yes col-pro">✓</td></tr>
-          <tr><td>Custom categories</td><td>Limited</td><td class="yes col-pro">Unlimited</td></tr>
-          <tr><td>Net worth tracker</td><td class="no">–</td><td class="yes col-pro">✓</td></tr>
-          <tr><td>Savings goals and debt payoff</td><td class="no">–</td><td class="yes col-pro">✓</td></tr>
-          <tr><td>Advanced reports</td><td class="no">–</td><td class="yes col-pro">✓</td></tr>
-          <tr><td>Data export</td><td class="no">–</td><td class="yes col-pro">✓</td></tr>
-        </tbody>
+        <thead><tr><th>Feature</th><th>Basic<br><small>$0.99/mo</small></th><th class="col-pro">Pro<br><small>$4.99/mo</small></th></tr></thead>
+        <tbody><tr><td>Monthly budget by category</td><td class="yes">✓</td><td class="yes col-pro">✓</td></tr><tr><td>Log spending and income</td><td class="yes">✓</td><td class="yes col-pro">✓</td></tr><tr><td>Left to spend and safe-to-spend per day</td><td class="yes">✓</td><td class="yes col-pro">✓</td></tr><tr><td>Category heads-up alerts</td><td class="yes">✓</td><td class="yes col-pro">✓</td></tr><tr><td>Activity history with search</td><td class="yes">✓</td><td class="yes col-pro">✓</td></tr><tr><td>Sync across devices</td><td class="yes">✓</td><td class="yes col-pro">✓</td></tr><tr><td>Net worth tracker and chart</td><td class="no">–</td><td class="yes col-pro">✓</td></tr><tr><td>401(k), IRA and loan tracking</td><td class="no">–</td><td class="yes col-pro">✓</td></tr><tr><td>"Money you can actually use" view</td><td class="no">–</td><td class="yes col-pro">✓</td></tr><tr><td>New Pro features as they launch</td><td class="no">–</td><td class="yes col-pro">✓</td></tr></tbody>
       </table>
     </div>
   </div>
