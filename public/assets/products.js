@@ -1,6 +1,27 @@
 // All product info lives here, so prices and features only need changing in one place.
 // "checkout" is where each Stripe payment link will go later. Leave it empty until then
 // and the button shows "Coming soon".
+// Builds a gallery from numbered slide images plus a short description of each.
+function slides(dir, alts) {
+  return alts.map(function (alt, i) {
+    return { src: dir + "/" + String(i + 1).padStart(2, "0") + ".webp", alt: alt };
+  });
+}
+var ULTIMATE_ALTS = [
+  "Ultimate Budget Planner: 20+ connected tabs for bills, debt, savings and net worth",
+  "Dashboard: your money at a glance, with income, spending, savings rate and charts",
+  "Spending calendar, spending pace and top categories, budget vs. spent",
+  "Budget planner: color-coded categories with budget vs. actual and progress bars",
+  "Bills and subscriptions checklist showing what's paid and what's still due",
+  "Paycheck planner showing what each paycheck covers and what's left to spend",
+  "Savings goals with target dates and how much to save each month",
+  "Debt payoff planner with snowball or avalanche order and a debt-free date",
+  "Net worth and investment forecast showing how your money could grow",
+  "Everything included: all 20 tabs listed",
+  "Two styles to choose from: Navy & Gold and Vivid",
+  "How it works: check out, make a copy, follow the easy setup",
+];
+
 window.PRODUCTS = {
   starter: {
     name: "Starter Budget",
@@ -10,13 +31,15 @@ window.PRODUCTS = {
     description:
       "A clean monthly budget that fits on one page. Pick a month, type in your plan and your spending, and the sheet does all the math and charts for you.",
     color: "mint",
-    image: "/assets/sheets/starter/card.webp",
-    gallery: [
-      { src: "/assets/sheets/starter/overview.webp", alt: "The whole Starter Budget on one page: month picker, summary cards, two charts, the budget table and the transaction log in sage green and cream" },
-      { src: "/assets/sheets/starter/dashboard.webp", alt: "Summary cards for income, expenses, remaining, saved and budget used, with a where-your-money-went bar chart and a budget vs. actual chart" },
-      { src: "/assets/sheets/starter/tables.webp", alt: "Budget table with color-coded category types, budget, actual, amount left and progress bars, next to the transaction log" },
-      { src: "/assets/sheets/starter/how-to-use.webp", alt: "How to Use tab with six setup steps, an explanation of each part of the sheet, and tips and FAQ" },
-    ],
+    image: "/assets/sheets/starter/slides/card.webp",
+    gallery: slides("/assets/sheets/starter/slides", [
+      "Starter Budget: everything on one page, with charts that fill in for you",
+      "The whole month on one page: month picker, summary cards, charts, budget and transactions",
+      "Summary cards and charts showing where your money went and budget vs. actual",
+      "Budget table with progress bars next to the transaction log",
+      "Built-in How to Use guide with six simple setup steps",
+      "How it works: check out, make a copy, fill it in",
+    ]),
     features: [
       "Everything on one page, no tabs to dig through",
       "Month and year picker",
@@ -39,12 +62,16 @@ window.PRODUCTS = {
       "Everything in Starter, plus income tracking, category types and a colorful dashboard that shows your money at a glance. View any month, quarter, year or custom date range.",
     color: "sky",
     popular: true,
-    image: "/assets/sheets/complete/card.webp",
-    gallery: [
-      { src: "/assets/sheets/complete/dashboard.webp", alt: "Budget dashboard with a period picker, income and expense cards with budget vs. actual bars, net income, an expenses donut chart, a ring chart for each spending type, a month-by-month chart and insights" },
-      { src: "/assets/sheets/complete/budget.webp", alt: "Budget planner tab with color-coded category types, monthly budgets, actual spending, differences and progress bars" },
-      { src: "/assets/sheets/complete/transactions.webp", alt: "Transactions tab with date, description, category, automatic type, payment method and amount columns" },
-    ],
+    image: "/assets/sheets/complete/slides/card.webp",
+    gallery: slides("/assets/sheets/complete/slides", [
+      "Complete Budget: colorful automatic dashboard, income and savings rate",
+      "Dashboard with income, expenses, net income and savings rate",
+      "Spending by type: a ring chart and budget check for each of six types",
+      "Month-by-month chart and automatic insights",
+      "Budget planner with budget vs. actual and progress bars",
+      "Transactions tab where the spending type fills in for you",
+      "How it works: check out, make a copy, fill it in",
+    ]),
     features: [
       "Everything in Starter",
       "Income tracking with savings rate and cash flow",
@@ -64,15 +91,28 @@ window.PRODUCTS = {
     price: 24,
     tagline: "Budget, save, pay off debt and track your net worth.",
     description:
-      "Everything in Complete, plus the tools for your bigger goals: savings goals, a debt payoff planner, a net worth tracker and a full-year overview.",
+      "Everything in Complete, plus 20+ connected tabs for your bigger goals: bills, paycheck planning, savings goals, sinking funds, debt payoff, net worth and an investment forecast. Comes in two styles.",
     color: "sun",
+    image: "/assets/sheets/ultimate/navy/card.webp",
+    // Buyers pick one style. Each style can have its own checkout link later.
+    styles: [
+      { id: "navy", name: "Navy & Gold", note: "Classic and elegant", swatch: ["#1b2a4a", "#c9a646"], checkout: "",
+        image: "/assets/sheets/ultimate/navy/card.webp", gallery: slides("/assets/sheets/ultimate/navy", ULTIMATE_ALTS) },
+      { id: "vivid", name: "Vivid", note: "Bright and colorful", swatch: ["#8b5cf6", "#ec4899"], checkout: "",
+        image: "/assets/sheets/ultimate/vivid/card.webp", gallery: slides("/assets/sheets/ultimate/vivid", ULTIMATE_ALTS) },
+    ],
     features: [
       "Everything in Complete",
-      "Savings goals with progress bars",
-      "Debt payoff planner",
-      "Net worth tracker",
-      "Full-year overview",
-      "Every color theme",
+      "20+ connected tabs: log a purchase once and everything updates",
+      "Bills & subscriptions checklist",
+      "Paycheck planner",
+      "Savings goals and sinking funds",
+      "Debt payoff planner (snowball or avalanche)",
+      "Accounts, net worth and investment forecast",
+      "Spending calendar, monthly review and annual overview",
+      "50/30/20 budget and a no-spend challenge",
+      "Start Here guide and Easy Setup tab",
+      "Two styles: Navy & Gold or Vivid",
     ],
     bestFor: "Planners with big goals",
     checkout: "",
@@ -82,13 +122,13 @@ window.PRODUCTS = {
     tier: "Best value",
     price: 29,
     compareAt: 46,
-    tagline: "Every sheet, every theme, every future update.",
+    tagline: "Every sheet, both Ultimate styles, every future update.",
     description:
       "Get all three budget sheets together, plus bonus trackers and free updates whenever we add something new.",
     color: "berry",
     features: [
       "Starter, Complete and Ultimate sheets",
-      "Every color theme",
+      "Both Ultimate styles: Navy & Gold and Vivid",
       "Bonus trackers: bills, subscriptions, sinking funds",
       "Free future updates",
     ],

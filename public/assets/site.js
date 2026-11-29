@@ -103,29 +103,79 @@
     });
     page.querySelectorAll("[data-theme-target]").forEach(function (el) { el.classList.add("theme-" + p.color); });
 
-    // Screenshot gallery: one big image plus clickable thumbnails.
-    page.querySelectorAll("[data-gallery]").forEach(function (el) {
-      var shots = p.gallery || [];
+    // Slide gallery: one big image with arrows, plus clickable thumbnails.
+    function renderGallery(el, shots) {
       if (!shots.length) return;
+      var cur = 0;
       el.classList.add("theme-" + p.color);
       el.innerHTML =
-        '<a class="gallery-main" href="' + shots[0].src + '" target="_blank" rel="noopener"><img src="' + shots[0].src + '" alt="' + shots[0].alt + '"></a>' +
+        '<div class="gallery-stage"><img class="gallery-img" src="' + shots[0].src + '" alt="' + shots[0].alt + '">' +
+        (shots.length > 1
+          ? '<button type="button" class="gallery-arrow prev" aria-label="Previous slide">&#8249;</button>' +
+            '<button type="button" class="gallery-arrow next" aria-label="Next slide">&#8250;</button>' +
+            '<span class="gallery-count">1 / ' + shots.length + "</span>"
+          : "") +
+        "</div>" +
         (shots.length > 1
           ? '<div class="gallery-thumbs">' + shots.map(function (s, i) {
-              return '<button type="button"' + (i === 0 ? ' aria-current="true"' : "") + ' data-i="' + i + '"><img src="' + s.src + '" alt="" loading="lazy"><span class="sr-only">Show screenshot ' + (i + 1) + "</span></button>";
+              return '<button type="button"' + (i === 0 ? ' aria-current="true"' : "") + ' data-i="' + i + '"><img src="' + s.src + '" alt="" loading="lazy"><span class="sr-only">Show slide ' + (i + 1) + "</span></button>";
             }).join("") + "</div>"
           : "");
-      var main = el.querySelector(".gallery-main");
-      var img = main.querySelector("img");
-      el.querySelectorAll(".gallery-thumbs button").forEach(function (b) {
+      var img = el.querySelector(".gallery-img");
+      var count = el.querySelector(".gallery-count");
+      var thumbs = el.querySelectorAll(".gallery-thumbs button");
+      function show(i) {
+        cur = (i + shots.length) % shots.length;
+        img.src = shots[cur].src; img.alt = shots[cur].alt;
+        if (count) count.textContent = cur + 1 + " / " + shots.length;
+        thumbs.forEach(function (t, k) { if (k === cur) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current"); });
+        if (thumbs[cur] && thumbs[cur].scrollIntoView) thumbs[cur].scrollIntoView({ block: "nearest", inline: "nearest" });
+      }
+      thumbs.forEach(function (b) { b.addEventListener("click", function () { show(+b.dataset.i); }); });
+      var prev = el.querySelector(".prev"), next = el.querySelector(".next");
+      if (prev) prev.addEventListener("click", function () { show(cur - 1); });
+      if (next) next.addEventListener("click", function () { show(cur + 1); });
+      // Swipe on phones
+      var x0 = null;
+      img.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      img.addEventListener("touchend", function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0; x0 = null;
+        if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+      });
+    }
+    var galleries = page.querySelectorAll("[data-gallery]");
+    galleries.forEach(function (el) { renderGallery(el, p.gallery || []); });
+
+    // Style picker (for products sold in more than one style)
+    var picker = page.querySelector("[data-style-picker]");
+    if (picker && p.styles && p.styles.length) {
+      var wanted = new URLSearchParams(location.search).get("style");
+      var chosen = p.styles.filter(function (s) { return s.id === wanted; })[0] || p.styles[0];
+      picker.innerHTML =
+        '<p class="picker-label">Choose your style</p><div class="style-options" role="radiogroup" aria-label="Style">' +
+        p.styles.map(function (s) {
+          return '<button type="button" role="radio" class="style-option" data-style="' + s.id + '">' +
+            '<span class="swatch" style="background:linear-gradient(135deg,' + s.swatch[0] + " 50%," + s.swatch[1] + ' 50%)"></span>' +
+            "<span><b>" + s.name + "</b><small>" + s.note + "</small></span></button>";
+        }).join("") + "</div>";
+      var buyEl = page.querySelector('[data-field="buy"]');
+      function choose(st) {
+        chosen = st;
+        picker.querySelectorAll(".style-option").forEach(function (b) {
+          b.setAttribute("aria-checked", b.dataset.style === st.id ? "true" : "false");
+        });
+        galleries.forEach(function (el) { renderGallery(el, st.gallery); });
+        if (buyEl) buyEl.innerHTML = buyButton({ price: p.price, checkout: st.checkout }, "btn-large");
+        var u = new URL(location.href); u.searchParams.set("style", st.id); history.replaceState(null, "", u);
+      }
+      picker.querySelectorAll(".style-option").forEach(function (b) {
         b.addEventListener("click", function () {
-          var s = shots[+b.dataset.i];
-          img.src = s.src; img.alt = s.alt; main.href = s.src;
-          el.querySelectorAll(".gallery-thumbs button").forEach(function (x) { x.removeAttribute("aria-current"); });
-          b.setAttribute("aria-current", "true");
+          choose(p.styles.filter(function (s) { return s.id === b.dataset.style; })[0]);
         });
       });
-    });
+      choose(chosen);
+    }
   }
 
   // Email signup: no email service connected yet.
