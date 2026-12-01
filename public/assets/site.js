@@ -182,7 +182,7 @@
   document.querySelectorAll("form[data-signup]").forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      form.innerHTML = '<p class="form-note">Thanks! Email signup is coming soon, so nothing was saved yet.</p>';
+      form.innerHTML = '<p class="form-note">Thanks! Our email list isn’t set up yet, so nothing was saved. Check back soon.</p>';
     });
   });
 })();

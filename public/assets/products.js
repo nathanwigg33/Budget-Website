@@ -26,7 +26,7 @@ window.PRODUCTS = {
   starter: {
     name: "Starter Budget",
     tier: "Level 1",
-    price: 7,
+    price: 4.99,
     tagline: "The simplest way to see where your money goes.",
     description:
       "A clean monthly budget that fits on one page. Pick a month, type in your plan and your spending, and the sheet does all the math and charts for you.",
@@ -56,7 +56,7 @@ window.PRODUCTS = {
   complete: {
     name: "Complete Budget",
     tier: "Level 2",
-    price: 15,
+    price: 7.99,
     tagline: "Your whole month, organized and easy to read.",
     description:
       "Everything in Starter, plus income tracking, category types and a colorful dashboard that shows your money at a glance. View any month, quarter, year or custom date range.",
@@ -88,7 +88,7 @@ window.PRODUCTS = {
   ultimate: {
     name: "Ultimate Budget",
     tier: "Level 3",
-    price: 24,
+    price: 14.99,
     tagline: "Budget, save, pay off debt and track your net worth.",
     description:
       "Everything in Complete, plus 20+ connected tabs for your bigger goals: bills, paycheck planning, savings goals, sinking funds, debt payoff, net worth and an investment forecast. Comes in two styles.",
@@ -120,8 +120,8 @@ window.PRODUCTS = {
   bundle: {
     name: "Everything Bundle",
     tier: "Best value",
-    price: 29,
-    compareAt: 46,
+    price: 20.99,
+    compareAt: 27.97,
     tagline: "Every sheet, both Ultimate styles, every future update.",
     description:
       "Get all three budget sheets together, plus bonus trackers and free updates whenever we add something new.",
