@@ -1,4 +1,4 @@
-# budget website
+# Simply Budget
 
 The storefront for the budget sheets and the budget app. It's a plain website (HTML, CSS and a little JavaScript), hosted on Cloudflare.
 
@@ -18,7 +18,7 @@ The storefront for the budget sheets and the budget app. It's a plain website (H
 
 ## Changing the brand name
 
-The name "budget website" is set at the top of `public/assets/site.js` (header and footer) and in each page's `<title>`.
+The name "Simply Budget" is set at the top of `public/assets/site.js` (header and footer) and in each page's `<title>`.
 
 ## Turning on checkout later
 

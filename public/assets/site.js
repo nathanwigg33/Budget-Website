@@ -1,6 +1,6 @@
 // Shared header, footer and product cards for every page.
 (function () {
-  var BRAND = "budget website";
+  var BRAND = "Simply Budget";
   var NAV = [
     { href: "/", label: "Home" },
     { href: "/sheets", label: "Budget Sheets" },
