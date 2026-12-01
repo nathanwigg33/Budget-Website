@@ -20,7 +20,7 @@
   function logo() {
     return (
       '<a class="brand" href="/" aria-label="' + BRAND + ' home">' +
-      '<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="3" y="17" width="6" height="11" rx="2"/><rect x="13" y="11" width="6" height="17" rx="2"/><rect x="23" y="4" width="6" height="24" rx="2"/></svg></span>' +
+      '<img class="brand-mark" src="/assets/brand/logo-96.png" alt="" width="38" height="38">' +
       '<span class="brand-name">' + BRAND + "</span></a>"
     );
   }
