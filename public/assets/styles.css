@@ -291,13 +291,13 @@ tr:last-child td { border-bottom: 0; }
 .phone-frame { background: #15211b; border-radius: 34px; padding: 8px; box-shadow: var(--shadow); }
 .phone-frame img { display: block; width: 100%; height: auto; border-radius: 27px; }
 .hero-real { position: relative; width: 100%; aspect-ratio: 1.12 / 1; min-height: 0; }
-.hv-card { position: absolute; margin: 0; width: 60%; aspect-ratio: 16 / 10; background: #fff; border-radius: 14px; padding: 5px; box-shadow: 0 1px 2px rgba(21,33,27,.08), 0 18px 40px -16px rgba(21,33,27,.42); }
+.hv-card { position: absolute; margin: 0; width: 66%; aspect-ratio: 16 / 10; background: #fff; border-radius: 14px; padding: 5px; box-shadow: 0 1px 2px rgba(21,33,27,.08), 0 18px 40px -16px rgba(21,33,27,.42); }
 .hv-card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; border-radius: 10px; }
 .hv-card figcaption { position: absolute; top: 10px; left: 10px; background: rgba(21,33,27,.88); color: #fff; font-size: 0.72rem; font-weight: 600; letter-spacing: .03em; padding: 3px 10px; border-radius: 99px; }
 .hv-1 { left: 0; top: 0; z-index: 1; }
-.hv-2 { left: 7%; top: 30%; z-index: 2; }
-.hv-3 { left: 14%; top: 60%; z-index: 3; }
-.hv-phone { position: absolute; right: 0; top: 6%; width: 32%; z-index: 4; }
+.hv-2 { left: 7%; top: 29%; z-index: 2; }
+.hv-3 { left: 14%; top: 58%; z-index: 3; }
+.hv-phone { position: absolute; right: 0; top: 7%; width: 29%; z-index: 4; }
 .app-phones { position: relative; min-height: 520px; }
 .app-phones .phone-frame { position: absolute; width: 230px; }
 .app-phones .ap-back { left: 14%; top: 0; transform: rotate(-6deg); opacity: .95; }
@@ -335,3 +335,5 @@ th small { font-family: var(--font-body); font-weight: 500; color: var(--ink-2);
 .app-promo-phones .phone-frame:first-child { transform: rotate(-3deg) translateY(10px); }
 .app-promo-phones .phone-frame:last-child { transform: rotate(3deg); }
 @media (max-width: 820px) { .app-promo { grid-template-columns: 1fr; } .plan-pills { grid-template-columns: 1fr; } }
+/* Home hero: give the sheet picture more room */
+@media (min-width: 901px) { .hero-grid:has(.hero-real) { grid-template-columns: 0.9fr 1.25fr; gap: 36px; } }
