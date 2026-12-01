@@ -126,6 +126,13 @@ window.PRODUCTS = {
     description:
       "Get all three budget sheets together, plus bonus trackers and free updates whenever we add something new.",
     color: "berry",
+    image: "/assets/sheets/bundle/slides/card.webp",
+    gallery: slides("/assets/sheets/bundle/slides", [
+      "Everything Bundle: Starter, Complete and Ultimate, both Ultimate styles, bonus trackers and free updates",
+      "What's included: all three sheets, both Ultimate styles, bonus trackers and free updates",
+      "Every style for one price: Complete and Ultimate side by side",
+      "How it works: check out, make a copy of each sheet, pick one and go",
+    ]),
     features: [
       "Starter, Complete and Ultimate sheets",
       "Both Ultimate styles: Navy & Gold and Vivid",

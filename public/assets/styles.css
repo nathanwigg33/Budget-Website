@@ -290,14 +290,14 @@ tr:last-child td { border-bottom: 0; }
 /* Real screenshots: phone frames and home hero */
 .phone-frame { background: #15211b; border-radius: 34px; padding: 8px; box-shadow: var(--shadow); }
 .phone-frame img { display: block; width: 100%; height: auto; border-radius: 27px; }
-.hero-real { position: relative; min-height: 470px; }
-.hv-card { position: absolute; margin: 0; background: #fff; border-radius: 14px; padding: 6px; box-shadow: 0 18px 40px -14px rgba(21,33,27,.38); }
-.hv-card img { display: block; width: 100%; height: auto; border-radius: 9px; }
-.hv-card figcaption { position: absolute; top: -12px; left: 14px; background: var(--ink); color: #fff; font-size: 0.72rem; font-weight: 600; letter-spacing: .04em; padding: 3px 10px; border-radius: 99px; }
-.hv-starter { left: 0; top: 10px; width: 54%; transform: rotate(-3deg); }
-.hv-ultimate { left: 9%; top: 175px; width: 60%; transform: rotate(1.5deg); z-index: 2; }
-.hv-complete { left: 0; top: 355px; width: 62%; transform: rotate(-1.5deg); z-index: 3; }
-.hv-phone { position: absolute; right: 0; top: 40px; width: 29%; max-width: 175px; transform: rotate(4deg); z-index: 4; }
+.hero-real { position: relative; width: 100%; aspect-ratio: 1.12 / 1; min-height: 0; }
+.hv-card { position: absolute; margin: 0; width: 63%; aspect-ratio: 16 / 10; background: #fff; border-radius: 14px; padding: 5px; box-shadow: 0 1px 2px rgba(21,33,27,.08), 0 18px 40px -16px rgba(21,33,27,.42); }
+.hv-card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; border-radius: 10px; }
+.hv-card figcaption { position: absolute; top: 10px; left: 10px; background: rgba(21,33,27,.88); color: #fff; font-size: 0.72rem; font-weight: 600; letter-spacing: .03em; padding: 3px 10px; border-radius: 99px; }
+.hv-1 { left: 0; top: 0; z-index: 1; }
+.hv-2 { left: 8%; top: 30%; z-index: 2; }
+.hv-3 { left: 16%; top: 60%; z-index: 3; }
+.hv-phone { position: absolute; right: 0; top: 16%; width: 25%; z-index: 4; }
 .app-phones { position: relative; min-height: 520px; }
 .app-phones .phone-frame { position: absolute; width: 230px; }
 .app-phones .ap-back { left: 14%; top: 0; transform: rotate(-6deg); opacity: .95; }
@@ -309,10 +309,12 @@ tr:last-child td { border-bottom: 0; }
 .pro-tag { display: inline-block; background: var(--lime); color: var(--ink); font-size: 0.7rem; padding: 1px 8px; border-radius: 99px; vertical-align: middle; margin-left: 4px; }
 th small { font-family: var(--font-body); font-weight: 500; color: var(--ink-2); font-size: 0.8rem; }
 @media (max-width: 1000px) { .phone-row { grid-template-columns: repeat(5, 200px); overflow-x: auto; padding-bottom: 8px; } }
-@media (max-width: 900px) { .hero-real { min-height: 0; aspect-ratio: 1 / 0.9; } .app-phones { min-height: 460px; } .hv-starter { top: 4%; } .hv-ultimate { top: 36%; } .hv-complete { top: 72%; } }
+@media (max-width: 900px) { .app-phones { min-height: 460px; } }
 @media (max-width: 520px) {
-  .hv-phone { width: 120px; border-radius: 24px; padding: 5px; }
-  .hv-phone img { border-radius: 20px; }
+  .hv-phone { border-radius: 22px; padding: 5px; }
+  .hv-phone img { border-radius: 18px; }
+  .hv-card { padding: 3px; border-radius: 10px; }
+  .hv-card figcaption { font-size: 0.62rem; padding: 2px 8px; top: 6px; left: 6px; }
   .app-phones { min-height: 400px; }
   .app-phones .phone-frame { width: 175px; }
   .app-phones .ap-back { left: 2%; } .app-phones .ap-front { right: 2%; }
