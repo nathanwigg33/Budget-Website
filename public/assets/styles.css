@@ -343,3 +343,12 @@ th small { font-family: var(--font-body); font-weight: 500; color: var(--ink-2);
 .ribbon-soon { background: var(--sun); }
 .plan-pills { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 1000px) { .plan-pills { grid-template-columns: 1fr; } }
+/* About page: verses and logo story */
+.verse { margin: 28px 0; padding: 22px 26px; background: var(--surface); border-left: 4px solid #c9a646; border-radius: 0 16px 16px 0; box-shadow: 0 1px 2px rgba(21,33,27,.06); }
+.verse p { font-family: var(--font-head); font-size: 1.25rem; line-height: 1.45; margin: 0 0 8px; color: var(--ink); }
+.verse cite { font-style: normal; font-weight: 600; font-size: 0.9rem; color: var(--brand); }
+.logo-story { display: grid; grid-template-columns: 120px 1fr; gap: 24px; align-items: center; margin: 10px 0 18px; }
+.logo-story img { width: 120px; height: 120px; border-radius: 26px; box-shadow: var(--shadow); }
+.logo-story p { margin: 0; }
+.verse-credit { font-size: 0.85rem; color: var(--ink-2); margin-top: 28px; }
+@media (max-width: 520px) { .logo-story { grid-template-columns: 84px 1fr; gap: 16px; } .logo-story img { width: 84px; height: 84px; border-radius: 18px; } }
