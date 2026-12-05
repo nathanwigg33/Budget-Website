@@ -57,7 +57,7 @@ window.PRODUCTS = {
     name: "Complete Budget",
     tier: "Level 2",
     price: 7.99,
-    tagline: "Your whole month, organized and easy to read.",
+    tagline: "A polished, colorful dashboard that does all the math for you.",
     description:
       "Everything in Starter, plus income tracking, category types and a colorful dashboard that shows your money at a glance. View any month, quarter, year or custom date range.",
     color: "sky",
@@ -89,7 +89,7 @@ window.PRODUCTS = {
     name: "Ultimate Budget",
     tier: "Level 3",
     price: 14.99,
-    tagline: "Budget, save, pay off debt and track your net worth.",
+    tagline: "Our most advanced planner: budget, bills, debt, savings and net worth in one place.",
     description:
       "Everything in Complete, plus 20+ connected tabs for your bigger goals: bills, paycheck planning, savings goals, sinking funds, debt payoff, net worth and an investment forecast. Comes in two styles.",
     color: "sun",

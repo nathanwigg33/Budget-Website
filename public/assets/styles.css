@@ -353,3 +353,23 @@ th small { font-family: var(--font-body); font-weight: 500; color: var(--ink-2);
 .verse-credit { font-size: 0.85rem; color: var(--ink-2); margin-top: 28px; }
 @media (max-width: 520px) { .logo-story { grid-template-columns: 84px 1fr; gap: 16px; } .logo-story img { width: 84px; height: 84px; border-radius: 18px; } }
 .prose h3 { font-size: 1.15rem; margin: 1.4em 0 0.4em; }
+/* Simple on the surface, powerful underneath */
+.power { display: grid; grid-template-columns: 1fr 1.25fr; gap: 0; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); }
+.power h3 { font-size: 1.25rem; margin-bottom: 20px; }
+.power-you { background: var(--surface); padding: clamp(28px, 4vw, 44px); }
+.power-you ol { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 22px; }
+.power-you li { counter-increment: s; position: relative; padding-left: 52px; }
+.power-you li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; font: 700 1rem var(--font-head); }
+.power-you b { display: block; font-size: 1.05rem; }
+.power-you span { color: var(--ink-2); font-size: 0.95rem; }
+.power-we { background: var(--ink); color: #eef2ec; padding: clamp(28px, 4vw, 44px); }
+.power-we h3 { color: #fff; }
+.power-we ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; }
+.power-we li { position: relative; padding-left: 30px; font-size: 0.97rem; line-height: 1.45; }
+.power-we li::before { content: ""; position: absolute; left: 0; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #c9a646 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%2315211b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 26px; }
+.stats div { background: var(--surface); border-radius: 18px; padding: 22px; text-align: center; box-shadow: 0 1px 2px rgba(21,33,27,.06); }
+.stats b { display: block; font: 700 2.2rem var(--font-head); letter-spacing: -0.02em; color: var(--ink); }
+.stats span { color: var(--ink-2); font-size: 0.9rem; }
+@media (max-width: 900px) { .power { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .power-we ul { grid-template-columns: 1fr; } }
