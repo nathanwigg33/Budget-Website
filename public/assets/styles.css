@@ -352,3 +352,4 @@ th small { font-family: var(--font-body); font-weight: 500; color: var(--ink-2);
 .logo-story p { margin: 0; }
 .verse-credit { font-size: 0.85rem; color: var(--ink-2); margin-top: 28px; }
 @media (max-width: 520px) { .logo-story { grid-template-columns: 84px 1fr; gap: 16px; } .logo-story img { width: 84px; height: 84px; border-radius: 18px; } }
+.prose h3 { font-size: 1.15rem; margin: 1.4em 0 0.4em; }
