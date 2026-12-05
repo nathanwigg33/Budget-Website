@@ -336,3 +336,10 @@ th small { font-family: var(--font-body); font-weight: 500; color: var(--ink-2);
 @media (max-width: 820px) { .app-promo { grid-template-columns: 1fr; } .plan-pills { grid-template-columns: 1fr; } }
 /* Home hero: give the sheet picture more room */
 @media (min-width: 901px) { .hero-grid:has(.hero-real) { grid-template-columns: 0.9fr 1.25fr; gap: 36px; } }
+/* Three app plans */
+.plans-3 { max-width: 1080px; margin-inline: auto; align-items: stretch; }
+.plan { position: relative; }
+.plan.premium { border: 2px dashed var(--line); box-shadow: none; }
+.ribbon-soon { background: var(--sun); }
+.plan-pills { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1000px) { .plan-pills { grid-template-columns: 1fr; } }
