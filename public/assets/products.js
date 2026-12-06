@@ -48,6 +48,8 @@ window.PRODUCTS = {
         image: "/assets/sheets/starter/slides/card.webp", gallery: STARTER_SAGE },
       { id: "vivid", name: "Vivid", note: "Bright and colorful", swatch: ["#7c3aed", "#ec4899"], checkout: "",
         image: "/assets/sheets/starter/vivid/card.webp", gallery: slides("/assets/sheets/starter/vivid", STARTER_ALTS) },
+      { id: "navy", name: "Navy & Gold", note: "Classic and elegant", swatch: ["#1b2a4a", "#c9a646"], checkout: "",
+        image: "/assets/sheets/starter/navy/card.webp", gallery: slides("/assets/sheets/starter/navy", STARTER_ALTS) },
     ],
     features: [
       "Everything on one page, no tabs to dig through",
@@ -58,7 +60,7 @@ window.PRODUCTS = {
       "Where-your-money-went and budget vs. actual charts",
       "Color-coded category types",
       "How to Use tab with step-by-step setup",
-      "Two styles: Sage & Cream or Vivid",
+      "Three styles: Sage & Cream, Vivid or Navy & Gold",
     ],
     bestFor: "First-time budgeters",
     checkout: "",
