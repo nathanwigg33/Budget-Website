@@ -22,6 +22,16 @@ var ULTIMATE_ALTS = [
   "How it works: check out, make a copy, follow the easy setup",
 ];
 
+var STARTER_SAGE = slides("/assets/sheets/starter/slides", [
+      "Starter Budget: everything on one page, with charts that fill in for you",
+      "The whole month on one page: month picker, summary cards, charts, budget and transactions",
+      "Summary cards and charts showing where your money went and budget vs. actual",
+      "Budget table with progress bars next to the transaction log",
+      "Built-in How to Use guide with six simple setup steps",
+      "How it works: check out, make a copy, fill it in",
+    ]);
+var STARTER_ALTS = STARTER_SAGE.map(function (g) { return g.alt; });
+
 window.PRODUCTS = {
   starter: {
     name: "Starter Budget",
@@ -32,14 +42,13 @@ window.PRODUCTS = {
       "A clean monthly budget that fits on one page. Pick a month, type in your plan and your spending, and the sheet does all the math and charts for you.",
     color: "mint",
     image: "/assets/sheets/starter/slides/card.webp",
-    gallery: slides("/assets/sheets/starter/slides", [
-      "Starter Budget: everything on one page, with charts that fill in for you",
-      "The whole month on one page: month picker, summary cards, charts, budget and transactions",
-      "Summary cards and charts showing where your money went and budget vs. actual",
-      "Budget table with progress bars next to the transaction log",
-      "Built-in How to Use guide with six simple setup steps",
-      "How it works: check out, make a copy, fill it in",
-    ]),
+    gallery: STARTER_SAGE,
+    styles: [
+      { id: "sage", name: "Sage & Cream", note: "Calm and natural", swatch: ["#8fa688", "#f1e3c8"], checkout: "",
+        image: "/assets/sheets/starter/slides/card.webp", gallery: STARTER_SAGE },
+      { id: "vivid", name: "Vivid", note: "Bright and colorful", swatch: ["#7c3aed", "#ec4899"], checkout: "",
+        image: "/assets/sheets/starter/vivid/card.webp", gallery: slides("/assets/sheets/starter/vivid", STARTER_ALTS) },
+    ],
     features: [
       "Everything on one page, no tabs to dig through",
       "Month and year picker",
@@ -49,6 +58,7 @@ window.PRODUCTS = {
       "Where-your-money-went and budget vs. actual charts",
       "Color-coded category types",
       "How to Use tab with step-by-step setup",
+      "Two styles: Sage & Cream or Vivid",
     ],
     bestFor: "First-time budgeters",
     checkout: "",
@@ -116,30 +126,5 @@ window.PRODUCTS = {
     ],
     bestFor: "Planners with big goals",
     checkout: "",
-  },
-  bundle: {
-    name: "Everything Bundle",
-    tier: "Best value",
-    price: 20.99,
-    compareAt: 27.97,
-    tagline: "Every sheet, both Ultimate styles, every future update.",
-    description:
-      "Get all three budget sheets together, plus bonus trackers and free updates whenever we add something new.",
-    color: "berry",
-    image: "/assets/sheets/bundle/slides/card.webp",
-    gallery: slides("/assets/sheets/bundle/slides", [
-      "Everything Bundle: Starter, Complete and Ultimate, both Ultimate styles, bonus trackers and free updates",
-      "What's included: all three sheets, both Ultimate styles, bonus trackers and free updates",
-      "Every style for one price: Complete and Ultimate side by side",
-      "How it works: check out, make a copy of each sheet, pick one and go",
-    ]),
-    features: [
-      "Starter, Complete and Ultimate sheets",
-      "Both Ultimate styles: Navy & Gold and Vivid",
-      "Bonus trackers: bills, subscriptions, sinking funds",
-      "Free future updates",
-    ],
-    bestFor: "Getting everything at once",
-    checkout: "",
-  },
+  }
 };

@@ -51,7 +51,7 @@
       '<div class="container footer-grid">' +
       '<div class="footer-brand">' + logo() +
       "<p>Simple budgeting tools to help you understand your money and build better habits.</p></div>" +
-      '<div><h4>Shop</h4><a href="/sheets">Budget sheets</a><a href="/sheets/bundle">Everything Bundle</a><a href="/app">Budget app</a></div>' +
+      '<div><h4>Shop</h4><a href="/sheets">Budget sheets</a><a href="/app">Budget app</a></div>' +
       '<div><h4>Help</h4><a href="/support">Support &amp; FAQ</a><a href="/support#contact">Contact</a><a href="/about">About</a></div>' +
       '<div><h4>Legal</h4><a href="/privacy">Privacy Policy</a><a href="/terms">Terms &amp; License</a><a href="/refunds">Refund Policy</a></div>' +
       '</div><div class="container footer-bottom"><span>&copy; ' + new Date().getFullYear() + " " + BRAND + '</span><span>Made for people who want money to feel simple.</span></div>';
