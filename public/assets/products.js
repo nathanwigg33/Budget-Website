@@ -32,6 +32,20 @@ var STARTER_SAGE = slides("/assets/sheets/starter/slides", [
     ]);
 var STARTER_ALTS = STARTER_SAGE.map(function (g) { return g.alt; });
 
+var COMPLETE_ALTS = [
+  "Complete Budget: automatic dashboard, income and savings rate",
+  "Dashboard with income, expenses, net income and savings rate",
+  "Spending by type: a ring chart and budget check for each of six types",
+  "Month-by-month chart, spending pace and a shaded spending calendar",
+  "Top categories vs. budget and automatic insights",
+  "Budget planner with budget vs. actual and progress bars",
+  "Transactions tab where the spending type fills in for you",
+  "Start Here guide with six easy setup steps",
+  "Three styles to choose from: Vivid, Sage & Cream and Navy & Gold",
+  "How it works: check out, make a copy, fill it in",
+];
+var COMPLETE_VIVID = slides("/assets/sheets/complete/vivid", COMPLETE_ALTS);
+
 window.PRODUCTS = {
   starter: {
     name: "Starter Budget",
@@ -69,30 +83,32 @@ window.PRODUCTS = {
     name: "Complete Budget",
     tier: "Level 2",
     price: 7.99,
-    tagline: "A polished, colorful dashboard that does all the math for you.",
+    tagline: "A polished dashboard that does all the math for you.",
     description:
-      "Everything in Starter, plus income tracking, category types and a colorful dashboard that shows your money at a glance. View any month, quarter, year or custom date range.",
+      "Everything in Starter, plus income tracking, category types and a polished dashboard that shows your money at a glance. View any month, quarter, year or custom date range.",
     color: "sky",
     popular: true,
-    image: "/assets/sheets/complete/slides/card.webp",
-    gallery: slides("/assets/sheets/complete/slides", [
-      "Complete Budget: colorful automatic dashboard, income and savings rate",
-      "Dashboard with income, expenses, net income and savings rate",
-      "Spending by type: a ring chart and budget check for each of six types",
-      "Month-by-month chart and automatic insights",
-      "Budget planner with budget vs. actual and progress bars",
-      "Transactions tab where the spending type fills in for you",
-      "How it works: check out, make a copy, fill it in",
-    ]),
+    image: "/assets/sheets/complete/vivid/card.webp",
+    gallery: COMPLETE_VIVID,
+    // Buyers pick one style. Each style can have its own checkout link later.
+    styles: [
+      { id: "vivid", name: "Vivid", note: "Bright and colorful", swatch: ["#3b82f6", "#ec4899"], checkout: "",
+        image: "/assets/sheets/complete/vivid/card.webp", gallery: COMPLETE_VIVID },
+      { id: "sage", name: "Sage & Cream", note: "Calm and natural", swatch: ["#8fa688", "#f1e3c8"], checkout: "",
+        image: "/assets/sheets/complete/sage/card.webp", gallery: slides("/assets/sheets/complete/sage", COMPLETE_ALTS) },
+      { id: "navy", name: "Navy & Gold", note: "Classic and elegant", swatch: ["#1b2a4a", "#c9a646"], checkout: "",
+        image: "/assets/sheets/complete/navy/card.webp", gallery: slides("/assets/sheets/complete/navy", COMPLETE_ALTS) },
+    ],
     features: [
       "Everything in Starter",
       "Income tracking with savings rate and cash flow",
       "Category types: Fixed, Variable, Savings, Giving, Debt, Investment",
       "View by month, quarter, year or a custom date range",
-      "Colorful dashboard with budget vs. actual cards and a ring chart for each spending type",
+      "Dashboard with budget vs. actual cards and a ring chart for each spending type",
       "Automatic insights, like how much you can spend per day",
       "Budget vs. actual with progress bars for every category",
       "Settings for payment methods and your savings goal",
+      "Three styles: Vivid, Sage & Cream or Navy & Gold",
     ],
     bestFor: "Anyone who wants the full picture",
     checkout: "",
