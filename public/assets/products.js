@@ -18,7 +18,7 @@ var ULTIMATE_ALTS = [
   "Debt payoff planner with snowball or avalanche order and a debt-free date",
   "Net worth and investment forecast showing how your money could grow",
   "Everything included: all 20 tabs listed",
-  "Two styles to choose from: Navy & Gold and Vivid",
+  "Three styles to choose from: Navy & Gold, Sage & Cream and Vivid",
   "How it works: check out, make a copy, follow the easy setup",
 ];
 
@@ -119,13 +119,15 @@ window.PRODUCTS = {
     price: 14.99,
     tagline: "Our most advanced planner: budget, bills, debt, savings and net worth in one place.",
     description:
-      "Everything in Complete, plus 20+ connected tabs for your bigger goals: bills, paycheck planning, savings goals, sinking funds, debt payoff, net worth and an investment forecast. Comes in two styles.",
+      "Everything in Complete, plus 20+ connected tabs for your bigger goals: bills, paycheck planning, savings goals, sinking funds, debt payoff, net worth and an investment forecast. Comes in three styles.",
     color: "sun",
     image: "/assets/sheets/ultimate/navy/card.webp",
     // Buyers pick one style. Each style can have its own checkout link later.
     styles: [
       { id: "navy", name: "Navy & Gold", note: "Classic and elegant", swatch: ["#1b2a4a", "#c9a646"], checkout: "",
         image: "/assets/sheets/ultimate/navy/card.webp", gallery: slides("/assets/sheets/ultimate/navy", ULTIMATE_ALTS) },
+      { id: "sage", name: "Sage & Cream", note: "Calm and natural", swatch: ["#8fa688", "#f1e3c8"], checkout: "",
+        image: "/assets/sheets/ultimate/sage/card.webp", gallery: slides("/assets/sheets/ultimate/sage", ULTIMATE_ALTS) },
       { id: "vivid", name: "Vivid", note: "Bright and colorful", swatch: ["#8b5cf6", "#ec4899"], checkout: "",
         image: "/assets/sheets/ultimate/vivid/card.webp", gallery: slides("/assets/sheets/ultimate/vivid", ULTIMATE_ALTS) },
     ],
@@ -140,7 +142,7 @@ window.PRODUCTS = {
       "Spending calendar, monthly review and annual overview",
       "50/30/20 budget and a no-spend challenge",
       "Start Here guide and Easy Setup tab",
-      "Two styles: Navy & Gold or Vivid",
+      "Three styles: Navy & Gold, Sage & Cream or Vivid",
     ],
     bestFor: "Planners with big goals",
     checkout: "",
