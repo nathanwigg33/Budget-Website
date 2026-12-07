@@ -104,12 +104,88 @@
     page.querySelectorAll("[data-theme-target]").forEach(function (el) { el.classList.add("theme-" + p.color); });
 
     // Slide gallery: one big image with arrows, plus clickable thumbnails.
+    // Full-screen viewer: big slides, arrows, keyboard, swipe, and tap/click to zoom in.
+    var lb = null;
+    function openLightbox(shots, start, onChange) {
+      if (!lb) {
+        lb = document.createElement("div");
+        lb.className = "lightbox";
+        lb.setAttribute("role", "dialog");
+        lb.setAttribute("aria-modal", "true");
+        lb.setAttribute("aria-label", "Slide viewer");
+        lb.innerHTML =
+          '<div class="lb-top"><span class="lb-count"></span><span class="lb-hint"></span><button type="button" class="lb-close" aria-label="Close">&times;</button></div>' +
+          '<div class="lb-stage"><img class="lb-img" alt=""></div>' +
+          '<button type="button" class="lb-arrow lb-prev" aria-label="Previous slide">&#8249;</button>' +
+          '<button type="button" class="lb-arrow lb-next" aria-label="Next slide">&#8250;</button>' +
+          '<p class="lb-caption"></p>';
+        document.body.appendChild(lb);
+      }
+      var stage = lb.querySelector(".lb-stage"), im = lb.querySelector(".lb-img");
+      var cur = start, zoomed = false;
+      var hint = lb.querySelector(".lb-hint");
+      var touch = "ontouchstart" in window;
+      function setZoom(on, cx, cy) {
+        zoomed = on;
+        lb.classList.toggle("zoomed", on);
+        hint.textContent = on ? (touch ? "Drag to look around · tap to zoom out" : "Drag or scroll to look around · click to zoom out") : (touch ? "Tap the slide to zoom in" : "Click the slide to zoom in");
+        if (on) {
+          var fit = im.getBoundingClientRect();
+          var w = Math.round(Math.min(Math.max(im.naturalWidth || 1600, fit.width * 1.4), fit.width * 2.2));
+          var rx = cx != null ? (cx - fit.left) / fit.width : 0.5, ry = cy != null ? (cy - fit.top) / fit.height : 0.5;
+          im.style.width = w + "px";
+          void stage.offsetWidth;
+          var h = w * (im.naturalHeight || 1200) / (im.naturalWidth || 1600);
+          stage.scrollLeft = rx * w - stage.clientWidth / 2;
+          stage.scrollTop = ry * h - stage.clientHeight / 2;
+        } else { im.style.width = ""; stage.scrollTop = 0; stage.scrollLeft = 0; }
+      }
+      function go(i) {
+        cur = (i + shots.length) % shots.length;
+        im.src = shots[cur].src; im.alt = shots[cur].alt;
+        lb.querySelector(".lb-count").textContent = cur + 1 + " / " + shots.length;
+        lb.querySelector(".lb-caption").textContent = shots[cur].alt;
+        setZoom(false);
+        if (onChange) onChange(cur);
+      }
+      function close() {
+        lb.classList.remove("open"); document.body.classList.remove("lb-lock");
+        document.removeEventListener("keydown", onKey);
+        lb.onclick = null;
+      }
+      function onKey(e) {
+        if (e.key === "Escape") close();
+        else if (e.key === "ArrowRight") go(cur + 1);
+        else if (e.key === "ArrowLeft") go(cur - 1);
+      }
+      // Drag to pan when zoomed (mouse)
+      var drag = null, moved = false;
+      stage.onmousedown = function (e) { if (!zoomed) return; drag = { x: e.clientX, y: e.clientY, l: stage.scrollLeft, t: stage.scrollTop }; moved = false; e.preventDefault(); };
+      window.addEventListener("mousemove", function (e) { if (!drag) return; var dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 4) moved = true; stage.scrollLeft = drag.l - dx; stage.scrollTop = drag.t - dy; });
+      window.addEventListener("mouseup", function () { drag = null; });
+      im.onclick = function (e) { e.stopPropagation(); if (moved) { moved = false; return; } setZoom(!zoomed, e.clientX, e.clientY); };
+      // Swipe between slides (only when not zoomed)
+      var x0 = null;
+      stage.ontouchstart = function (e) { x0 = zoomed || e.touches.length > 1 ? null : e.touches[0].clientX; };
+      stage.ontouchend = function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); };
+      lb.querySelector(".lb-prev").onclick = function (e) { e.stopPropagation(); go(cur - 1); };
+      lb.querySelector(".lb-next").onclick = function (e) { e.stopPropagation(); go(cur + 1); };
+      lb.querySelector(".lb-close").onclick = close;
+      lb.onclick = function (e) { if (e.target === lb || e.target === stage) close(); };
+      lb.querySelector(".lb-prev").style.display = lb.querySelector(".lb-next").style.display = shots.length > 1 ? "" : "none";
+      document.addEventListener("keydown", onKey);
+      lb.classList.add("open"); document.body.classList.add("lb-lock");
+      go(start);
+      lb.querySelector(".lb-close").focus();
+    }
+
     function renderGallery(el, shots) {
       if (!shots.length) return;
       var cur = 0;
       el.classList.add("theme-" + p.color);
       el.innerHTML =
-        '<div class="gallery-stage"><img class="gallery-img" src="' + shots[0].src + '" alt="' + shots[0].alt + '">' +
+        '<div class="gallery-stage"><img class="gallery-img" src="' + shots[0].src + '" alt="' + shots[0].alt + '" title="Click to enlarge">' +
+        '<button type="button" class="gallery-enlarge" aria-label="View full screen">&#x2922; Enlarge</button>' +
         (shots.length > 1
           ? '<button type="button" class="gallery-arrow prev" aria-label="Previous slide">&#8249;</button>' +
             '<button type="button" class="gallery-arrow next" aria-label="Next slide">&#8250;</button>' +
@@ -132,6 +208,9 @@
         if (thumbs[cur] && thumbs[cur].scrollIntoView) thumbs[cur].scrollIntoView({ block: "nearest", inline: "nearest" });
       }
       thumbs.forEach(function (b) { b.addEventListener("click", function () { show(+b.dataset.i); }); });
+      function enlarge() { openLightbox(shots, cur, show); }
+      img.addEventListener("click", enlarge);
+      el.querySelector(".gallery-enlarge").addEventListener("click", enlarge);
       var prev = el.querySelector(".prev"), next = el.querySelector(".next");
       if (prev) prev.addEventListener("click", function () { show(cur - 1); });
       if (next) next.addEventListener("click", function () { show(cur + 1); });
