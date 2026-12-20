@@ -420,3 +420,22 @@ body.lb-lock { overflow: hidden; }
 .desktop-shot { margin-top: 28px; }
 .desktop-shot figcaption { text-align: center; margin-top: 14px; color: var(--ink-2); }
 .desktop-shot figcaption b { display: block; color: var(--ink); }
+
+/* Install guide (/install) */
+.install { max-width: 760px; }
+.install-open { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 8px 0 28px; }
+.install-open .btn[aria-disabled="true"] { opacity: .55; pointer-events: none; }
+.itabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.itab { font: inherit; font-weight: 600; font-size: .95rem; padding: 9px 16px; border-radius: 999px; border: 1.5px solid rgba(21,33,27,.15); background: var(--surface); color: var(--ink); cursor: pointer; }
+.itab.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.isteps { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.istep { display: flex; align-items: center; gap: 14px; background: var(--surface); border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 2px rgba(21,33,27,.06); }
+.istep div { flex: 1; }
+.istep b { display: block; }
+.istep div span { display: block; color: var(--ink-2); font-size: .92rem; margin-top: 3px; }
+.inum { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; font-size: .9rem; display: grid; place-items: center; }
+.ipic { flex: none; width: 44px; height: 44px; display: grid; place-items: center; }
+.ipic svg { width: 44px; height: 44px; }
+.ipic img { border-radius: 10px; }
+.ifoot { font-size: .9rem; margin-top: 12px; }
+.icard { margin-top: 28px; }
