@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Budget App | Dove Dollar</title>
-<meta name="description" content="A simple budgeting app with three plans: Basic $0.99, Pro $3.99 and Premium $6.99 a month (coming soon).">
+<title>Budget App for Web and Phone | Dove Dollar</title>
+<meta name="description" content="A simple budgeting app for your computer and your phone, with one login. Three plans: Basic $0.99, Pro $3.99 and Premium $6.99 a month (coming soon).">
 <link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,17 +18,20 @@
 <section class="hero app-hero">
   <div class="container hero-grid">
     <div>
-      <span class="eyebrow">The budget app · coming soon</span>
-      <h1>Your budget, <span class="hl">in your pocket.</span></h1>
-      <p class="lead">A premium budgeting app designed to feel effortless. Log spending in seconds, see what's left to spend at a glance and keep your budget synced across your devices. Plans start at $0.99 a month.</p>
+      <span class="eyebrow">Web + phone app · coming soon</span>
+      <h1>Your budget, <span class="hl">on every screen.</span></h1>
+      <p class="lead">Dove Dollar works in your web browser on your computer and as an app on your phone. It's one account with one login, so anything you add on one shows up on the other. Plans start at $0.99 a month.</p>
       <div class="store-badges">
-        <span class="store-badge"><small>Coming soon to the</small><strong>App Store</strong></span>
-        <span class="store-badge"><small>Coming soon to</small><strong>Google Play</strong></span>
+        <span class="store-badge web"><small>Coming soon</small><strong>Use it in your browser</strong></span>
+        <span class="store-badge later"><small>Coming later</small><strong>App Store</strong></span>
+        <span class="store-badge later"><small>Coming later</small><strong>Google Play</strong></span>
       </div>
     </div>
-    <div class="hero-visual app-phones">
-      <div class="phone-frame ap-back"><img src="/assets/app/budget.webp" alt="Budget screen with income and fixed bills progress" width="585" height="1266"></div>
-      <div class="phone-frame ap-front"><img src="/assets/app/home.webp" alt="Home screen showing $374 left to spend and $187 a day safe to spend" width="585" height="1266"></div>
+    <div class="hero-visual" style="min-height:0">
+      <div class="device-combo">
+        <div class="laptop"><div class="laptop-screen"><img src="/assets/app/desktop-home.webp" alt="Dove Dollar on a computer: a sidebar with every tab and the home screen in two columns" width="1600" height="1000"></div><div class="laptop-base"></div></div>
+        <div class="phone-frame"><img src="/assets/app/home.webp" alt="The same budget on a phone" width="585" height="1266"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -38,14 +41,29 @@
     <div class="grid grid-3">
       <div class="card"><div class="icon" style="background:var(--mint)">⚡</div><h3>Log it in seconds</h3><p class="muted">Add a purchase in a couple of taps, right when it happens.</p></div>
       <div class="card"><div class="icon" style="background:var(--sky)">🔒</div><h3>Your choice</h3><p class="muted">Type in your own numbers, or connect your bank with Premium once bank connections arrive.</p></div>
-      <div class="card"><div class="icon" style="background:var(--sun)">☁️</div><h3>Synced everywhere</h3><p class="muted">Sign in on any device and your budget is right there.</p></div>
+      <div class="card"><div class="icon" style="background:var(--sun)">☁️</div><h3>Computer and phone</h3><p class="muted">Use the same login on both. Your budget stays in sync, so add a purchase on your phone and see it on your computer.</p></div>
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="section-head center"><span class="eyebrow">Inside the app</span><h2>Simple screens that do the math</h2><p class="muted">Shown with sample data.</p></div>
+    <div class="section-head center"><span class="eyebrow">One app, two ways</span><h2>How it works on each device</h2><p class="muted">Your plan covers both. You don't pay extra for the computer version.</p></div>
+    <div class="grid grid-3">
+      <div class="card device-card"><div class="icon" style="background:var(--sky)">💻</div><h3>On your computer</h3><p class="muted">Open Dove Dollar in any web browser and sign in. You get a full-size layout with every tab in a sidebar, so it's easy to plan your month, review spending and update balances.</p></div>
+      <div class="card device-card"><div class="icon" style="background:var(--mint)">📱</div><h3>On your phone</h3><p class="muted">Open the same site on your phone and add it to your Home Screen. It opens full screen like any other app, so you can log a purchase in seconds. The App Store and Google Play versions come later.</p></div>
+      <div class="card device-card"><div class="icon" style="background:var(--sun)">🔄</div><h3>Always in sync</h3><p class="muted">One account, one login. Everything you add on one device shows up on the other, and your plan works on both.</p></div>
+    </div>
+    <figure class="desktop-shot">
+      <div class="laptop" style="max-width:980px;margin:0 auto"><div class="laptop-screen"><img src="/assets/app/desktop-budget.webp" alt="Budget screen on a computer with categories in two columns" loading="lazy" width="1600" height="1000"></div><div class="laptop-base"></div></div>
+      <figcaption><b>On a computer</b>The Budget tab with every category at a glance. Shown with sample data.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head center"><span class="eyebrow">Inside the app</span><h2>Simple screens that do the math</h2><p class="muted">On your phone. Shown with sample data.</p></div>
     <div class="phone-row">
       <figure><div class="phone-frame"><img src="/assets/app/home.webp" alt="Home screen with left to spend, income, spent and where your money is going" loading="lazy" width="585" height="1266"></div><figcaption><b>Home</b>See what's left to spend and what's safe to spend each day.</figcaption></figure>
       <figure><div class="phone-frame"><img src="/assets/app/budget.webp" alt="Budget screen with a progress bar for every category" loading="lazy" width="585" height="1266"></div><figcaption><b>Budget</b>A progress bar for every category, from bills to groceries.</figcaption></figure>
@@ -105,12 +123,24 @@
       </div>
 </section>
 
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Questions</span><h2>Web and phone</h2></div>
+    <div class="faq">
+      <details><summary>Is the website version a different app?</summary><p>No. It's the same app and the same account. On a computer you get a bigger layout with a sidebar. On a phone it looks and feels like a regular app.</p></details>
+      <details><summary>Do I have to pay twice to use it on my computer and phone?</summary><p>No. One plan covers every device you sign in on.</p></details>
+      <details><summary>How do I get it on my phone before it's in the App Store?</summary><p>Open Dove Dollar in your phone's browser, then add it to your Home Screen (in Safari, tap Share, then "Add to Home Screen"). It gets its own icon and opens full screen like an app.</p></details>
+      <details><summary>When the App Store app comes out, will I lose my budget?</summary><p>No. Sign in with the same email and password and everything will be there.</p></details>
+    </div>
+  </div>
+</section>
+
 <section class="section-tight">
   <div class="container">
     <div class="band band-grid">
       <div>
         <h2>Like spreadsheets?</h2>
-        <p class="muted">Our budget sheets pair perfectly with the app. Plan your month on the big screen, track it on the go.</p>
+        <p class="muted">Our budget sheets pair perfectly with the app. Use a sheet if you love spreadsheets, or the app on your computer and phone.</p>
       </div>
       <div><a class="btn btn-lime" href="/sheets">Explore budget sheets</a></div>
     </div>
