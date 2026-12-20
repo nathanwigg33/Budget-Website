@@ -257,11 +257,33 @@
     }
   }
 
-  // Email signup: no email service connected yet.
+  // Email signup: saved to our list (worker.ts -> Resend) with a welcome email.
   document.querySelectorAll("form[data-signup]").forEach(function (form) {
+    var hp = document.createElement("input");
+    hp.type = "text"; hp.name = "company"; hp.tabIndex = -1; hp.autocomplete = "off";
+    hp.setAttribute("aria-hidden", "true");
+    hp.style.cssText = "position:absolute;left:-9999px;width:1px;height:1px;opacity:0";
+    form.appendChild(hp);
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      form.innerHTML = '<p class="form-note">Thanks! Our email list isn’t set up yet, so nothing was saved. Check back soon.</p>';
+      var input = form.querySelector('input[type="email"]'), btn = form.querySelector("button");
+      var note = form.querySelector(".form-error");
+      if (!note) { note = document.createElement("p"); note.className = "form-note form-error"; note.setAttribute("role", "alert"); form.appendChild(note); }
+      note.textContent = "";
+      btn.disabled = true; var label = btn.textContent; btn.textContent = "Signing you up…";
+      fetch("/api/subscribe", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: input.value, company: hp.value }) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (res.ok && res.d.ok) {
+            form.innerHTML = res.d.already
+              ? '<p class="form-note">You’re already on the list. Thanks for being here! 🕊️</p>'
+              : '<p class="form-note">You’re on the list! Check your inbox for a welcome email. 🕊️</p>';
+          } else {
+            note.textContent = res.d.error || "Something went wrong. Please try again.";
+            btn.disabled = false; btn.textContent = label;
+          }
+        })
+        .catch(function () { note.textContent = "Couldn’t connect. Check your internet and try again."; btn.disabled = false; btn.textContent = label; });
     });
   });
 })();

@@ -439,3 +439,5 @@ body.lb-lock { overflow: hidden; }
 .ipic img { border-radius: 10px; }
 .ifoot { font-size: .9rem; margin-top: 12px; }
 .icard { margin-top: 28px; }
+
+.form-error { flex-basis: 100%; color: #ffb4b4; margin: 2px 0 0 18px; font-size: .95rem; }

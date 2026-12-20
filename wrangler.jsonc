@@ -1,10 +1,14 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "budgetwebsite",
+  "main": "worker.ts",
   "compatibility_date": "2026-11-01",
-  // A plain website: Cloudflare serves the files in /public as they are.
+  "observability": { "enabled": true },
+  // The website files in /public, plus /api/subscribe (the email list) handled by worker.ts.
   "assets": {
     "directory": "./public",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   }
 }
