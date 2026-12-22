@@ -58,11 +58,11 @@ window.PRODUCTS = {
     image: "/assets/sheets/starter/slides/card.webp",
     gallery: STARTER_SAGE,
     styles: [
-      { id: "sage", name: "Sage & Cream", note: "Calm and natural", swatch: ["#8fa688", "#f1e3c8"], checkout: "",
+      { id: "sage", name: "Sage & Cream", note: "Calm and natural", swatch: ["#8fa688", "#f1e3c8"], checkout: "https://buy.stripe.com/cNi8wP0uzbgm5f2anpeEo00",
         image: "/assets/sheets/starter/slides/card.webp", gallery: STARTER_SAGE },
-      { id: "vivid", name: "Vivid", note: "Bright and colorful", swatch: ["#7c3aed", "#ec4899"], checkout: "",
+      { id: "vivid", name: "Vivid", note: "Bright and colorful", swatch: ["#7c3aed", "#ec4899"], checkout: "https://buy.stripe.com/00w9ATb9dgAG22Q0MPeEo03",
         image: "/assets/sheets/starter/vivid/card.webp", gallery: slides("/assets/sheets/starter/vivid", STARTER_ALTS) },
-      { id: "navy", name: "Navy & Gold", note: "Classic and elegant", swatch: ["#1b2a4a", "#c9a646"], checkout: "",
+      { id: "navy", name: "Navy & Gold", note: "Classic and elegant", swatch: ["#1b2a4a", "#c9a646"], checkout: "https://buy.stripe.com/6oU28r915aci4aY7bdeEo02",
         image: "/assets/sheets/starter/navy/card.webp", gallery: slides("/assets/sheets/starter/navy", STARTER_ALTS) },
     ],
     features: [
@@ -92,11 +92,11 @@ window.PRODUCTS = {
     gallery: COMPLETE_VIVID,
     // Buyers pick one style. Each style can have its own checkout link later.
     styles: [
-      { id: "vivid", name: "Vivid", note: "Bright and colorful", swatch: ["#3b82f6", "#ec4899"], checkout: "",
+      { id: "vivid", name: "Vivid", note: "Bright and colorful", swatch: ["#3b82f6", "#ec4899"], checkout: "https://buy.stripe.com/8x25kD7X15W2bDqgLNeEo04",
         image: "/assets/sheets/complete/vivid/card.webp", gallery: COMPLETE_VIVID },
-      { id: "sage", name: "Sage & Cream", note: "Calm and natural", swatch: ["#8fa688", "#f1e3c8"], checkout: "",
+      { id: "sage", name: "Sage & Cream", note: "Calm and natural", swatch: ["#8fa688", "#f1e3c8"], checkout: "https://buy.stripe.com/7sY8wP4KPgAG8re0MPeEo05",
         image: "/assets/sheets/complete/sage/card.webp", gallery: slides("/assets/sheets/complete/sage", COMPLETE_ALTS) },
-      { id: "navy", name: "Navy & Gold", note: "Classic and elegant", swatch: ["#1b2a4a", "#c9a646"], checkout: "",
+      { id: "navy", name: "Navy & Gold", note: "Classic and elegant", swatch: ["#1b2a4a", "#c9a646"], checkout: "https://buy.stripe.com/5kQfZhgtx1FMazmeDFeEo06",
         image: "/assets/sheets/complete/navy/card.webp", gallery: slides("/assets/sheets/complete/navy", COMPLETE_ALTS) },
     ],
     features: [
@@ -124,11 +124,11 @@ window.PRODUCTS = {
     image: "/assets/sheets/ultimate/navy/card.webp",
     // Buyers pick one style. Each style can have its own checkout link later.
     styles: [
-      { id: "navy", name: "Navy & Gold", note: "Classic and elegant", swatch: ["#1b2a4a", "#c9a646"], checkout: "",
+      { id: "navy", name: "Navy & Gold", note: "Classic and elegant", swatch: ["#1b2a4a", "#c9a646"], checkout: "https://buy.stripe.com/00w4gz5OTgAG22QeDFeEo08",
         image: "/assets/sheets/ultimate/navy/card.webp", gallery: slides("/assets/sheets/ultimate/navy", ULTIMATE_ALTS) },
-      { id: "sage", name: "Sage & Cream", note: "Calm and natural", swatch: ["#8fa688", "#f1e3c8"], checkout: "",
+      { id: "sage", name: "Sage & Cream", note: "Calm and natural", swatch: ["#8fa688", "#f1e3c8"], checkout: "https://buy.stripe.com/aFabJ1gtx7067naanpeEo09",
         image: "/assets/sheets/ultimate/sage/card.webp", gallery: slides("/assets/sheets/ultimate/sage", ULTIMATE_ALTS) },
-      { id: "vivid", name: "Vivid", note: "Bright and colorful", swatch: ["#8b5cf6", "#ec4899"], checkout: "",
+      { id: "vivid", name: "Vivid", note: "Bright and colorful", swatch: ["#8b5cf6", "#ec4899"], checkout: "https://buy.stripe.com/eVq4gza59bgm36U1QTeEo07",
         image: "/assets/sheets/ultimate/vivid/card.webp", gallery: slides("/assets/sheets/ultimate/vivid", ULTIMATE_ALTS) },
     ],
     features: [
