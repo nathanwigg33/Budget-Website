@@ -441,3 +441,21 @@ body.lb-lock { overflow: hidden; }
 .icard { margin-top: 28px; }
 
 .form-error { flex-basis: 100%; color: #ffb4b4; margin: 2px 0 0 18px; font-size: .95rem; }
+
+/* App launch */
+.trial-note { margin: 12px 0 0; font-size: 0.95rem; }
+.app-hero .store-badges { margin-top: 22px; }
+.yearly { display: block; font-size: 0.95rem; margin-top: 4px; color: var(--ink-2); }
+.yearly b { background: var(--mint); color: var(--brand-dark); font-size: 0.75rem; padding: 2px 8px; border-radius: 99px; margin-left: 4px; }
+.plan.pro .yearly { color: #b8c4bc; }
+.plan.pro .yearly b { background: var(--lime); color: var(--ink); }
+.plan-note { text-align: center; max-width: 720px; margin: 26px auto 0; font-size: 0.92rem; }
+.phone-row-8 { grid-template-columns: repeat(4, 1fr); max-width: 1000px; margin: 0 auto; row-gap: 40px; }
+.plan-pills-2 { grid-template-columns: 1fr 1fr; }
+@media (max-width: 1000px) { .phone-row-8 { grid-template-columns: repeat(8, 200px); max-width: none; } .plan-pills-2 { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  /* Compare plans: Basic and Pro side by side without scrolling (Premium isn't out yet). */
+  .app-compare table { min-width: 0; font-size: 0.92rem; }
+  .app-compare th, .app-compare td { padding: 11px 10px; }
+  .app-compare th:nth-child(4), .app-compare td:nth-child(4) { display: none; }
+}

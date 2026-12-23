@@ -66,7 +66,7 @@ function welcomeText() {
   return `Thanks for joining the Dove Dollar list!
 
 Here's what you'll get from us:
-- The news the day the Dove Dollar app launches
+- Dove Dollar app news and new features
 - New budget sheets and subscriber-only discounts
 - Simple money tips, now and then
 
@@ -90,7 +90,7 @@ function welcomeHtml() {
 <h1 style="font-size:24px;margin:20px 0 8px">You’re on the list!</h1>
 <p style="font-size:16px;line-height:1.55;color:#3d4a43;margin:0 0 16px">Thanks for joining Dove Dollar. Here’s what you’ll get from us:</p>
 <ul style="font-size:16px;line-height:1.5;color:#3d4a43;padding-left:20px;margin:0 0 16px">
-${li('The news the day the Dove Dollar app launches')}${li('New budget sheets and subscriber-only discounts')}${li('Simple money tips, now and then')}
+${li('Dove Dollar app news and new features')}${li('New budget sheets and subscriber-only discounts')}${li('Simple money tips, now and then')}
 </ul>
 <p style="font-size:16px;line-height:1.55;color:#3d4a43;margin:0 0 24px">No spam, ever. You can unsubscribe anytime.</p>
 <a href="https://dovedollar.com/sheets" style="display:inline-block;background:#15211b;color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:999px">See the budget sheets</a>

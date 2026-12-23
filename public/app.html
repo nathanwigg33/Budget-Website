@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Budget App for Web and Phone | Dove Dollar</title>
-<meta name="description" content="A simple budgeting app for your computer and your phone, with one login. Three plans: Basic $0.99, Pro $3.99 and Premium $6.99 a month (coming soon).">
+<meta name="description" content="A simple budgeting app for your computer and your phone, with one login. Try Pro free for 7 days, no card needed. Plans start at $0.99 a month.">
 <link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/styles.css?v=20261220b">
+<link rel="stylesheet" href="/assets/styles.css?v=20261223a">
 </head>
 <body>
 <header id="site-header"></header>
@@ -18,19 +18,20 @@
 <section class="hero app-hero">
   <div class="container hero-grid">
     <div>
-      <span class="eyebrow">Web + phone app · coming soon</span>
+      <span class="eyebrow">Web + phone app · 7 days free</span>
       <h1>Your budget, <span class="hl">on every screen.</span></h1>
       <p class="lead">Dove Dollar works in your web browser on your computer and as an app on your phone. It's one account with one login, so anything you add on one shows up on the other. Plans start at $0.99 a month.</p>
+      <div class="btn-row"><a class="btn" href="https://app.dovedollar.com/?start">Start your free trial</a><a class="btn btn-ghost" href="https://app.dovedollar.com">Sign in</a></div>
+      <p class="muted trial-note">Pro is free for 7 days. No card needed.</p>
       <div class="store-badges">
-        <span class="store-badge web"><small>Coming soon</small><strong>Use it in your browser</strong></span>
         <span class="store-badge later"><small>Coming later</small><strong>App Store</strong></span>
         <span class="store-badge later"><small>Coming later</small><strong>Google Play</strong></span>
       </div>
     </div>
     <div class="hero-visual" style="min-height:0">
       <div class="device-combo">
-        <div class="laptop"><div class="laptop-screen"><img src="/assets/app/desktop-home.webp" alt="Dove Dollar on a computer: a sidebar with every tab and the home screen in two columns" width="1600" height="1000"></div><div class="laptop-base"></div></div>
-        <div class="phone-frame"><img src="/assets/app/home.webp" alt="The same budget on a phone" width="585" height="1266"></div>
+        <div class="laptop"><div class="laptop-screen"><img src="/assets/app/desktop-home.webp?v=20261223a" alt="Dove Dollar on a computer: a sidebar with every tab and the home screen in two columns" width="1600" height="1000"></div><div class="laptop-base"></div></div>
+        <div class="phone-frame"><img src="/assets/app/home.webp?v=20261223a" alt="The same budget on a phone" width="585" height="1266"></div>
       </div>
     </div>
   </div>
@@ -55,7 +56,7 @@
       <div class="card device-card"><div class="icon" style="background:var(--sun)">🔄</div><h3>Always in sync</h3><p class="muted">One account, one login. Everything you add on one device shows up on the other, and your plan works on both.</p></div>
     </div>
     <figure class="desktop-shot">
-      <div class="laptop" style="max-width:980px;margin:0 auto"><div class="laptop-screen"><img src="/assets/app/desktop-budget.webp" alt="Budget screen on a computer with categories in two columns" loading="lazy" width="1600" height="1000"></div><div class="laptop-base"></div></div>
+      <div class="laptop" style="max-width:980px;margin:0 auto"><div class="laptop-screen"><img src="/assets/app/desktop-budget.webp?v=20261223a" alt="Budget screen on a computer with categories in two columns" loading="lazy" width="1600" height="1000"></div><div class="laptop-base"></div></div>
       <figcaption><b>On a computer</b>The Budget tab with every category at a glance. Shown with sample data.</figcaption>
     </figure>
   </div>
@@ -63,39 +64,42 @@
 
 <section class="section">
   <div class="container">
-    <div class="section-head center"><span class="eyebrow">Inside the app</span><h2>Simple screens that do the math</h2><p class="muted">On your phone. Shown with sample data.</p></div>
-    <div class="phone-row">
-      <figure><div class="phone-frame"><img src="/assets/app/home.webp" alt="Home screen with left to spend, income, spent and where your money is going" loading="lazy" width="585" height="1266"></div><figcaption><b>Home</b>See what's left to spend and what's safe to spend each day.</figcaption></figure>
-      <figure><div class="phone-frame"><img src="/assets/app/budget.webp" alt="Budget screen with a progress bar for every category" loading="lazy" width="585" height="1266"></div><figcaption><b>Budget</b>A progress bar for every category, from bills to groceries.</figcaption></figure>
-      <figure><div class="phone-frame"><img src="/assets/app/add.webp" alt="Add expense screen with categories, payment method and a number pad" loading="lazy" width="585" height="1266"></div><figcaption><b>Quick add</b>Log a purchase in a few taps, right when it happens.</figcaption></figure>
-      <figure><div class="phone-frame"><img src="/assets/app/activity.webp" alt="Activity screen listing transactions by day with search" loading="lazy" width="585" height="1266"></div><figcaption><b>Activity</b>Every transaction by day, with search and filters.</figcaption></figure>
-      <figure><div class="phone-frame"><img src="/assets/app/worth.webp" alt="Net worth screen with a chart over time and money you can actually use" loading="lazy" width="585" height="1266"></div><figcaption><b>Net worth <span class="pro-tag">Pro</span></b>Track what you own and owe, and watch it grow.</figcaption></figure>
+    <div class="section-head center"><span class="eyebrow">Inside the app</span><h2>Simple screens that do the math</h2><p class="muted">Shown on a phone with sample data.</p></div>
+    <div class="phone-row phone-row-8">
+      <figure><div class="phone-frame"><img src="/assets/app/home.webp?v=20261223a" alt="Home screen with left to spend, income, spent and what is coming up" loading="lazy" width="585" height="1266"></div><figcaption><b>Home</b>See what's left to spend and what's safe to spend each day.</figcaption></figure>
+      <figure><div class="phone-frame"><img src="/assets/app/budget.webp?v=20261223a" alt="Budget screen with a progress bar for every category" loading="lazy" width="585" height="1266"></div><figcaption><b>Budget</b>A progress bar for every category, from bills to groceries.</figcaption></figure>
+      <figure><div class="phone-frame"><img src="/assets/app/add.webp?v=20261223a" alt="Add expense screen with categories, payment method and a number pad" loading="lazy" width="585" height="1266"></div><figcaption><b>Quick add</b>Log a purchase in a few taps, right when it happens.</figcaption></figure>
+      <figure><div class="phone-frame"><img src="/assets/app/activity.webp?v=20261223a" alt="Activity screen listing transactions by day with search" loading="lazy" width="585" height="1266"></div><figcaption><b>Activity</b>Every transaction by day, with search and filters.</figcaption></figure>
+      <figure><div class="phone-frame"><img src="/assets/app/calendar.webp?v=20261223a" alt="Calendar screen with bills, income and spending for the month" loading="lazy" width="585" height="1266"></div><figcaption><b>Calendar <span class="pro-tag">Pro</span></b>Bills, paydays and spending, day by day.</figcaption></figure>
+      <figure><div class="phone-frame"><img src="/assets/app/goals.webp?v=20261223a" alt="Savings goals with progress rings" loading="lazy" width="585" height="1266"></div><figcaption><b>Savings goals <span class="pro-tag">Pro</span></b>Save for what matters and watch each goal fill up.</figcaption></figure>
+      <figure><div class="phone-frame"><img src="/assets/app/debt.webp?v=20261223a" alt="Debt screen with a debt-free date and progress on each loan and card" loading="lazy" width="585" height="1266"></div><figcaption><b>Debt payoff <span class="pro-tag">Pro</span></b>See your debt-free date and how to get there faster.</figcaption></figure>
+      <figure><div class="phone-frame"><img src="/assets/app/worth.webp?v=20261223a" alt="Net worth screen with a chart over time" loading="lazy" width="585" height="1266"></div><figcaption><b>Net worth <span class="pro-tag">Pro</span></b>Track what you own and owe, and watch it grow.</figcaption></figure>
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="section-head center"><span class="eyebrow">Plans</span><h2>Three simple plans</h2><p class="muted">Start where you like and upgrade anytime. Cancel anytime.</p></div>
+    <div class="section-head center"><span class="eyebrow">Plans</span><h2>Simple plans</h2><p class="muted">Try Pro free for 7 days, no card needed. Then pick the plan that fits. Cancel anytime.</p></div>
     <div class="grid grid-3 plans-3">
       <div class="card plan">
         <h3>Basic</h3>
-        <div class="price-row"><span class="price">$0.99 <small>/ month</small></span></div>
+        <div class="price-row"><span class="price">$0.99 <small>/ month</small></span><span class="yearly">or $9.99 a year <b>save 16%</b></span></div>
         <p class="muted">Everything you need to budget every month.</p>
         <ul class="checks">
           <li>Monthly budget by category</li><li>Log spending and income in seconds</li><li>Left to spend and safe-to-spend per day</li><li>Heads-up when a category is almost used up</li><li>Activity history with search</li><li>Sync across your devices</li><li>No bank login needed</li>
         </ul>
-        <button class="btn btn-ghost" disabled>Coming soon</button>
+        <a class="btn btn-ghost" href="https://app.dovedollar.com/?start">Start free trial</a>
       </div>
       <div class="card plan pro">
-        <span class="ribbon">Most popular</span>
+        <span class="ribbon">Free for 7 days</span>
         <h3>Pro</h3>
-        <div class="price-row"><span class="price">$3.99 <small>/ month</small></span></div>
-        <p class="muted">Your whole financial life in one app, growing into a full toolkit like our Ultimate Budget sheet.</p>
+        <div class="price-row"><span class="price">$3.99 <small>/ month</small></span><span class="yearly">or $39.99 a year <b>save 16%</b></span></div>
+        <p class="muted">Your whole financial life in one app.</p>
         <ul class="checks">
-          <li>Everything in Basic</li><li>Net worth tracker with a chart over time</li><li>401(k), IRA, car and loan tracking</li><li>"Money you can actually use" view</li><li><span class="soon-tag">Coming</span> Bills &amp; subscriptions, paycheck planner</li><li><span class="soon-tag">Coming</span> Savings goals, sinking funds and debt payoff</li><li><span class="soon-tag">Coming</span> Annual overview and spending insights</li>
+          <li>Everything in Basic</li><li>Bills, subscriptions and paychecks that log themselves</li><li>Savings goals and a debt payoff plan</li><li>Net worth, 401(k), IRA, car and loans</li><li>Calendar, monthly and yearly review</li><li>Reminders and alerts on your phone</li><li>"Money you can actually use" view</li>
         </ul>
-        <button class="btn btn-lime" disabled>Coming soon</button>
+        <a class="btn btn-lime" href="https://app.dovedollar.com/?start">Start free trial</a>
       </div>
       <div class="card plan premium">
         <span class="ribbon ribbon-soon">Coming soon</span>
@@ -108,16 +112,17 @@
         <button class="btn btn-ghost" disabled>Coming soon</button>
       </div>
     </div>
+    <p class="muted plan-note">Every new account starts with 7 days of Pro. You're only charged if you pick a plan, and never before your trial ends. Plans renew automatically until you cancel. Tax may be added at checkout.</p>
   </div>
 </section>
 
 <section class="section" style="padding-top:0">
   <div class="container">
     <div class="section-head"><span class="eyebrow">Compare</span><h2>Compare plans</h2></div>
-    <div class="table-wrap">
+    <div class="table-wrap app-compare">
       <table>
-        <thead><tr><th>Feature</th><th>Basic<br><small>$0.99/mo</small></th><th class="col-pro">Pro<br><small>$3.99/mo</small></th><th>Premium<br><small>$6.99/mo</small></th></tr></thead>
-        <tbody><tr><td>Monthly budget by category</td><td class="yes">✓</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>Log spending and income</td><td class="yes">✓</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>Left to spend and safe-to-spend per day</td><td class="yes">✓</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>Category heads-up alerts</td><td class="yes">✓</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>Activity history with search</td><td class="yes">✓</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>Sync across devices</td><td class="yes">✓</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>Net worth tracker and chart</td><td class="no">–</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>401(k), IRA and loan tracking</td><td class="no">–</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>"Money you can actually use" view</td><td class="no">–</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>Bills &amp; subscriptions tracker</td><td class="no">–</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>Paycheck planner</td><td class="no">–</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>Savings goals and sinking funds</td><td class="no">–</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>Debt payoff planner</td><td class="no">–</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>Annual overview and spending insights</td><td class="no">–</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>Connect bank and card accounts</td><td class="no">–</td><td class="no col-pro">–</td><td class="yes">✓</td></tr><tr><td>Automatic transactions and balances</td><td class="no">–</td><td class="no col-pro">–</td><td class="yes">✓</td></tr></tbody>
+        <thead><tr><th>Feature</th><th>Basic<br><small>$0.99/mo or $9.99/yr</small></th><th class="col-pro">Pro<br><small>$3.99/mo or $39.99/yr</small></th><th>Premium<br><small>Coming soon</small></th></tr></thead>
+        <tbody><tr><td>Monthly budget by category</td><td class="yes">✓</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>Log spending and income</td><td class="yes">✓</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>Left to spend and safe-to-spend per day</td><td class="yes">✓</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>Category heads-up alerts</td><td class="yes">✓</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>Activity history with search</td><td class="yes">✓</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>Sync across devices</td><td class="yes">✓</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>Bills, subscriptions and paychecks</td><td class="no">–</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>Savings goals</td><td class="no">–</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>Debt payoff plan</td><td class="no">–</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>Net worth tracker and chart</td><td class="no">–</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>401(k), IRA and loan tracking</td><td class="no">–</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>"Money you can actually use" view</td><td class="no">–</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>Calendar</td><td class="no">–</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>Monthly and yearly review</td><td class="no">–</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>Reminders and alerts on your phone</td><td class="no">–</td><td class="yes col-pro">✓</td><td class="yes">✓</td></tr><tr><td>Connect bank and card accounts</td><td class="no">–</td><td class="no col-pro">–</td><td class="yes">✓</td></tr><tr><td>Automatic transactions and balances</td><td class="no">–</td><td class="no col-pro">–</td><td class="yes">✓</td></tr></tbody>
       </table>
       </div>
       </div>
@@ -125,8 +130,10 @@
 
 <section class="section" style="padding-top:0">
   <div class="container">
-    <div class="section-head"><span class="eyebrow">Questions</span><h2>Web and phone</h2></div>
+    <div class="section-head"><span class="eyebrow">Questions</span><h2>Good to know</h2></div>
     <div class="faq">
+      <details><summary>How does the free trial work?</summary><p>Every new account gets Pro free for 7 days, and you don't need a card to start. If you pick a plan during the trial, your first payment is when the trial ends. If you don't pick one, you won't be charged. Your budget is saved, and it's view-only until you choose a plan.</p></details>
+      <details><summary>How do I cancel?</summary><p>In the app, open Settings, then Your plan, then Manage or cancel. You keep your plan for the time you've already paid for.</p></details>
       <details><summary>Is the website version a different app?</summary><p>No. It's the same app and the same account. On a computer you get a bigger layout with a sidebar. On a phone it looks and feels like a regular app.</p></details>
       <details><summary>Do I have to pay twice to use it on my computer and phone?</summary><p>No. One plan covers every device you sign in on.</p></details>
       <details><summary>How do I get it on my phone before it's in the App Store?</summary><p>Open Dove Dollar in your phone's browser, then add it to your Home Screen (in Safari, tap Share, then "Add to Home Screen"). It gets its own icon and opens full screen like an app. <a href="/install">See the step-by-step guide</a>.</p></details>
@@ -149,6 +156,6 @@
 </main>
 <footer id="site-footer"></footer>
 <script src="/assets/products.js?v=20261222a"></script>
-<script src="/assets/site.js?v=20261220b"></script>
+<script src="/assets/site.js?v=20261223a"></script>
 </body>
 </html>
